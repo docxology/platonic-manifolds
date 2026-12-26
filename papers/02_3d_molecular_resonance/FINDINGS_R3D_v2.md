@@ -13,7 +13,7 @@ data_attribution: Data from the ChEMBL Database (https://chembl.gitbook.io/chemb
 # `R3D v2` Findings — Matched 2D-Topological Controls, Parameter-Free Schur-Product Fusion, Localized 3D Molecular Fields & Calibrated 5-LLM Steering
 
 > **Attribution:** Data from the ChEMBL Database (https://chembl.gitbook.io/chembl-interface-documentation/about).
-> **Audit & Revision Status:** Pre-registered in `PREREGISTRATION_R3D_v2.md` (SHA-256 `95e53d45ae52385d...`, locked prior to every `v2` descriptor, CV split, and GPU forward pass) and audited by an independent Claude Opus (`--effort max`) adversarial referee (`OPUS_ADVERSARIAL_AUDIT_R3D_v2_2026-11-28.md`: `1 P0, 17 P1, 19 P2`, zero test-data leakage found, all 33 Holm values verified exact). This `v2.1` consolidated report applies **all mandatory P0/P1 and P2 remediations** programmatically via `finalize_r3d_v2_report.py` while archiving all pre-audit scripts and raw JSONs untouched.
+> **Audit & Revision Status:** Pre-registered in `PREREGISTRATION_R3D_v2.md` (SHA-256 `95e53d45ae52385d...`, locked prior to every `v2` descriptor, CV split, and GPU forward pass) and reviewed by an AI-assisted Claude Opus 5.5 (`--effort max`) model audit (not human peer review) (`OPUS_ADVERSARIAL_AUDIT_R3D_v2_2026-11-28.md`: `1 P0, 17 P1, 19 P2`, zero test-data leakage found, all 33 Holm values verified exact). This `v2.1` consolidated report applies **all mandatory P0/P1 and P2 remediations** programmatically via `finalize_r3d_v2_report.py` while archiving all pre-audit scripts and raw JSONs untouched.
 
 ---
 

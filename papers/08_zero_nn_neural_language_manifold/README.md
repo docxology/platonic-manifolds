@@ -5,9 +5,11 @@
 - `Foundation/Rung0_Substrate/ZeroNNBCISpeechAndCouplingLaws.lean` (`16` thms, `Edges 8–11`)
 - `Foundation/Rung0_Substrate/ZeroNNBrainFieldReconstructionLaws.lean` (`18` thms, `Edges 12–17`)
 
-**Retained Experiment & Audit Archive:** [`../../experiments/zero_nn_eeg_manifold/README.md`](../../experiments/zero_nn_eeg_manifold/README.md) (`Pilots A–L2`, `52` scripts, `45` JSON receipts, `5` speech galleries, `29` verbatim Cold Adversarial Audits)
+**Evidence Tier:** `PRELIMINARY / EXPLORATORY` — empirical results retain the receipt-declared tier; three conditional AI model audits (Opus R3, Neon R3, Neon Pilot L2) have open P1 must-fix items and are not human peer review; no closure/Round-4 audit exists.
 
-## Headline Audited Results (Zero Neural Networks · Zero SGD · Zero LLM Prompts)
+**Retained Experiment & Audit Archive:** [`../../experiments/zero_nn_eeg_manifold/README.md`](../../experiments/zero_nn_eeg_manifold/README.md) (`Pilots A–L2` scope: `52` scripts, `5` speech galleries, `48` JSON files in the current checkout; earlier archive copy cited `45` JSON receipts; the `audits/` folder contains `44` Markdown files: `28` A–L2-scope files [`25` AI model-audit reports + `3` briefs] and `16` later K6–K10 / Paper 09 audit files; the folder also contains `8` later scripts and `7` later JSON files)
+
+## Headline Results (`PRELIMINARY / EXPLORATORY`; conditional AI model audits, not human peer review)
 
 | Track & Benchmark | Frozen Receipt | Key Audited Metric | Honest Wall / Caveat |
 |---|---|---|---|
@@ -27,4 +29,4 @@ python papers/08_zero_nn_neural_language_manifold/reproduce.py
 ## Contents
 - `MANUSCRIPT.md` — Full paper manuscript with 6-tier epistemic ledger, 69-theorem Lean 4 table, verified metrics, and equal-footing honest negatives.
 - `references.bib` — BibTeX bibliography.
-- `reproduce.py` — Fast (`< 2 s`) pure-NumPy verifier auditing live Lean algebraic identities (`Edges 12–17` + $\mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$) and all 13 pinned JSON receipts.
+- `reproduce.py` — Fast (`< 2 s`) pure-NumPy checker auditing live Lean algebraic identities (`Edges 12–17` + $\mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$) and `13` JSON receipts with headline numeric assertions plus a full SHA-256 inventory. Recorded expected digests exist for `8/13` receipts (from the Paper 09 receipt manifest); the other `5` print `expected digest not recorded; hash comparison not available`, and the script does not claim `13/13` verified hashes.

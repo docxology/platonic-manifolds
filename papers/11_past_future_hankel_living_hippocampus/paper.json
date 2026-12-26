@@ -30,7 +30,7 @@
     {
       "name": "Codex GPT-6.3 Astra",
       "github": "",
-      "roles": ["peer_reviewer", "verifier"]
+      "roles": ["automated_model_audit", "model_verifier"]
     }
   ],
   "lean_theorems": [
@@ -128,6 +128,7 @@
       "path": "audits/AUDIT_PAPER11_R2_ASTRA_2026-12-23.md"
     }
   ],
+  "review_notice": "Codex GPT-6.3 Astra R1/R2 are automated AI model audits, not human peer review. Both returned NO-GO pending corrections (R1: 0 P0 / 6 P1 / 6 P2; R2: 0 P0 / 1 P1 / 2 P2); the listed corrections were applied, but no R3 closure audit exists, so the NO-GO verdicts remain open in the audit record. Empirical results remain PRELIMINARY / EXPLORATORY.",
   "honest_negatives": [
     "Stationary real validation prose (ZN-H1 Pillar 3): online living CliffordCLR adaptation slightly degraded NLL (1.8358 vs 1.7667 Static Born-QMPS, one-sided p=0.999994; rank-16 predictors, 64-class alphabet with 38.1% in-top-63 validation coverage), demonstrating that living plasticity earns its advantage on regime/rule reversals rather than stationary text.",
     "Unique entity-ID capital lookup on held-out countries (ZN-H2 Test 1): zero_nn_physics achieved 0.0% held-out capital accuracy on 4/5 architectures and 8.3% on Meta-Llama-3.1-8B (despite a 4/4 Brazil->Portugal hit with Portuguese unchanged), with saved examples showing substitutions toward familiar training capitals such as Rome, while correlated geographic tags act as proxies for the explicitly withheld continent column.",

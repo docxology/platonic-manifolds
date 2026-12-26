@@ -29,7 +29,7 @@ This verifies:
 
 ## Machine-Checked Formal Spine
 
-Backed by **209 registered Lean 4 nodes (300 theorems/lemmas, `0 sorry`, standard axioms only)** across 15 modules in `project-89/Foundation/Rung0_Substrate/` (3,197 total unified Lean 4 nodes across 572 files verified via `lake exe gen_views`).
+Backed by **209 registered Lean 4 nodes (300 theorems/lemmas, `0 sorry`, standard axioms only)** across 15 modules in `project-89/Foundation/Rung0_Substrate/`. The current Foundation registry (`ed27b49b3`) records **3,919 nodes** (3,918 proven theorem nodes + 1 assumed `K_BKT` `def`) across **626** `.lean` module files (**555** carry registered nodes), `0 sorry`; the earlier "3,197 total nodes across 572 files" count was stale.
 
 ## Companion Archival Papers
 

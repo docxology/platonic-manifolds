@@ -12,6 +12,7 @@
   - [audits/AUDIT_PAPER11_R1_ASTRA_2026-12-23.md](audits/AUDIT_PAPER11_R1_ASTRA_2026-12-23.md) — Verbatim Round 1 cold-start manuscript & numbers audit (Codex GPT-6.3 Astra High)
   - [audits/AUDIT_PAPER11_R2_ASTRA_2026-12-23.md](audits/AUDIT_PAPER11_R2_ASTRA_2026-12-23.md) — Verbatim Round 2 bounded verification audit (Codex GPT-6.3 Astra High; final P1-2 & P2 text fixes applied immediately after R2)
   - [audits/AUDIT_SUMMARY_ZNH1_ZNH2_ZNH3_ASTRA_2026-12.md](audits/AUDIT_SUMMARY_ZNH1_ZNH2_ZNH3_ASTRA_2026-12.md) — Author-compiled pre-lock code audit process log
+- **Review status:** Codex GPT-6.3 Astra R1/R2 are automated AI model audits, not human peer review. Both returned NO-GO pending corrections; the listed text corrections were applied, but no R3 closure audit exists, so the NO-GO verdicts remain open in the audit record. Empirical results remain `PRELIMINARY / EXPLORATORY`.
 
 ## Quick Reproduction & Verification
 

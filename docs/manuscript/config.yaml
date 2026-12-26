@@ -1,0 +1,35 @@
+paper:
+  title: 'Platonic Manifolds: Zero-Neural-Network Spectral-Nematic Representation Geometry and Cross-Modal Physical Alignment'
+  version: 0.17.0
+  date: '2026-12-17'
+  subtitle: Analytical spectral-nematic representation geometry, rigid Platonic alignment, and E(3)-invariant physical domain manifolds
+authors:
+- name: Michael Sharpe
+  affiliation: Project 89 / Green Loom Association
+  corresponding: true
+keywords:
+- platonic representation hypothesis
+- zero neural network
+- nematic lohe
+- nystrom spectral geometry
+- orthogonal procrustes
+- molecular electron density
+- non-abelian gauge transport
+- coherence capital
+- formal verification
+publication:
+  journal: Public project manuscript
+  visibility: public
+  release_status: released
+  repository_url: https://github.com/docxology/platonic-manifolds
+  upstream_url: https://github.com/project-89/platonic-manifolds
+files:
+- 00_abstract.md
+- 01_introduction.md
+- 02_methods.md
+- 03_results.md
+- 04_discussion.md
+- 99_references.md
+metadata:
+  license: Apache-2.0
+  language: en

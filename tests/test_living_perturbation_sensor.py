@@ -1788,7 +1788,9 @@ def test_gram_closed_verdict_engine_blocks_all_r2_through_r6_attacks():
     E14_1 = [_sk_14() for _ in range(4)]
     for _ in range(10):
         x14_e = P14_1[0] + 0.01 * _sk_14()
-    E14_1[0] = x14_e * (math.nextafter(1e-12, math.inf) / exp_mod._safe_norm(x14_e))
+    # Use a small relative margin above the 1e-12 floor: a single nextafter() can
+    # round back to <= 1e-12 after elementwise rescaling on x86-64 BLAS.
+    E14_1[0] = x14_e * ((1.0 + 1e-6) * 1e-12 / exp_mod._safe_norm(x14_e))
     live_14_1 = exp_mod._score_4way_donor_unified(P14_1, E14_1, rel_noise_std=0.1, abs_noise_frob=0.01, rng_rel=np.random.default_rng(2100 * 97 + 2), rng_abs=np.random.default_rng(2100 * 97 + 3), is_skew_matrix=True)
     perm_14_1 = exp_mod._score_4way_donor_unified(P14_1, E14_1[1:] + E14_1[:1], rel_noise_std=0.1, abs_noise_frob=0.01, rng_rel=np.random.default_rng(2100 * 97 + 6), rng_abs=np.random.default_rng(2100 * 97 + 7), is_skew_matrix=True)
     _expect(live_14_1["complete_coverage"] and perm_14_1["complete_coverage"], "R14-P1-1 both orderings must keep complete_coverage")

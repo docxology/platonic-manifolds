@@ -355,3 +355,19 @@ platonic-manifolds/
 | **`project-89/llama.cpp-fold`** | Experimental C++/Metal GGUF runtime fork (`Fold-KV`) | `MIT` |
 | **`project-89/geometry-of-consciousness`** | Falsifiable consciousness measurement framework & interactive web edition | `CC-BY-4.0` / `AGPL-3.0-only` |
 | **`project-89/lohecore`** *(staging)* | Next-gen native product-fiber geometric sequence architecture | `AGPL-3.0-only` + Commercial Dual License |
+
+
+## Repository standard, citation, and verification
+
+The docxology public-repository standard surfaces for this checkout are indexed
+in [docs/README.md](docs/README.md): [documentation index](docs/documentation-index.md),
+[verification](docs/verification.md), [API reference](docs/api/README.md),
+[manuscript sources](docs/manuscript/README.md), and [guides](docs/guides/getting-started.md).
+Citation metadata is in [CITATION.cff](CITATION.cff) (cite the software as
+*platonic-manifolds* 0.17.0 by Michael Sharpe); changes are recorded in
+[CHANGELOG.md](CHANGELOG.md) and contribution rules in [CONTRIBUTING.md](CONTRIBUTING.md).
+Tests run with `python -m pytest -q` and the repository gate is `./run.sh`.
+The Lean 4 proofs referenced by the papers are maintained in the separate
+`project-89/Foundation` repository and require a Lean 4/Lake toolchain; this
+repository's CI runs deterministic CPU reproduce scripts and tests as honest
+lightweight checks, not a Lean kernel build.

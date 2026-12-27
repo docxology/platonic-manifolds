@@ -180,7 +180,7 @@ OpenAI \texttt{text-embedding-3-large} (3072d, closed),
 \texttt{BAAI/bge-large-en-v1.5} (1024d),
 \texttt{intfloat/e5-large-v2} (1024d), and
 \texttt{sentence-transformers/all-mpnet-base-v2} (768d, NLI-trained baseline).
-Cached embedding arrays and the corpus are bundled with the publication.
+In the upstream publication bundle, cached embedding arrays and the corpus are provided; in this repository revision they are not present.
 
 \subsection{Audit suite}
 For each alignment we report:
@@ -192,12 +192,16 @@ correlations, and roundtrip residual.
 
 \subsection{Headline 2$\times$2: Procrustes vs Procrustes+Lohe, in-sample vs held-out}
 
-Random $70/30$ split, $D = 128$. Four conditions; full audits in
-\texttt{data/headline\_2x2.json}. Held-out top-1: Procrustes $0.993$,
-Procrustes$+$Lohe $0.993$ (with PAS-floor $\geq 0.7$, the Lohe step accepts
-zero updates and reduces to Procrustes). MKNN$@10$: $0.495$ in both. The Lohe
-flow certifies the Procrustes rotation as lawful by refusing every step that
-would break $\PAS$ coherence.
+Random $70/30$ split, $D = 128$. The exact PAS-floor $\geq 0.7$ headline
+$2\times2$ row and the \texttt{data/headline\_2x2.json} file are not present in
+this repository revision. The available archived portal \texttt{headline\_2x2}
+record is the PAS-floor $= 0$ ablation ($300$ Lohe steps, $K = 1.25$):
+held-out top-1 is Procrustes $0.99333$ and Procrustes$+$Lohe $0.695$, with $74$
+accepted Lohe steps. Because this archived record runs Lohe without the
+PAS-floor $0.7$ corridor, it does not exhibit the zero-step certification
+reported for the documented PAS-floor $0.7$ runs; the \texttt{anchor\_scaling}
+rows record \texttt{lohe\_pas\_floor}$=0.7$ with \texttt{steps\_accepted}$=0$ at
+every $N$.
 
 \subsection{Dimensional collapse: where does the rotation live?}
 
@@ -290,7 +294,7 @@ mean $\approx 0.98$, marginally below the random by-sample baseline of $0.996$
 ($0.58$ mean) than on by-sample splits ($0.43$), because domain-specific text has
 denser within-domain neighborhood structure than randomly mixed text.
 
-\subsection{Anchor scaling: the rotation is overdetermined}
+\subsection{Anchor scaling: no sharp saturation threshold established}
 
 \begin{figure}[t]
 \includegraphics[width=0.7\textwidth]{figures/anchor_scaling.png}
@@ -496,8 +500,9 @@ anchor in shared chart coordinates.
 \text{top-1 (held-out)}\bigl(\,\Procrustes(e_{\mathrm{chart}}\!\to\! C^\star),\, C^\star\bigr)\bigr]
 \end{equation}
 is the held-out paired top-1 of $e$ aligned to the centroid. By construction,
-PCS is bounded in $[0, 1]$, requires no labeled benchmarks, and is reproducible
-from the bundled corpus and embeddings.
+PCS is bounded in $[0, 1]$ and requires no labeled benchmarks; in the upstream
+publication bundle it is reproducible from the cached corpus and embeddings,
+which are not present in this repository revision.
 
 \paragraph{Empirical ranking.} The seven encoders cluster as
 $\mathrm{PCS}(e) \in [0.977, 0.998]$ (Fig.~\ref{fig:pcs}, left). The tightest
@@ -581,7 +586,7 @@ rotated submanifold.
 The headline experiments use two strong text embedders on a $2000$-sentence corpus
 spanning ten domains. Extensions:
 \begin{itemize}
-    \item \textbf{Encoder zoo.} The pairwise + triangle-closure pipeline is bundled.
+    \item \textbf{Encoder zoo.} The pairwise + triangle-closure pipeline is provided in the upstream publication bundle; it is not present in this repository revision.
     Adding $4$--$6$ more encoders (Cohere, BGE, E5, Nomic, sentence-transformers)
     tests whether $D^\star$ is encoder-pair-specific or family-invariant.
     \item \textbf{Capability scaling.} Pair small vs large within a family (e.g.\
@@ -599,7 +604,9 @@ spanning ten domains. Extensions:
 Two independently trained text embedders --- different objectives, different
 dimensions, different providers --- are rotated copies of each other on the unit
 hypersphere. The rotation is recoverable in closed form via Procrustes, generalizes
-to text held out by entire topic, and is overdetermined by $O(D^\star)$ anchors.
+to text held out by entire topic in the reported runs, and its anchor dependence
+improves through $N \approx 400$ and toward $N = 1400$ without establishing a
+sharp saturation threshold or statistical indistinguishability at $N \gtrsim 400$.
 The intrinsic alignment dimension $D^\star \approx 100$ is much smaller than either
 encoder's nominal output dimension, indicating that roughly half of each encoder's
 variance is model-specific noise that does not correspond between models. In the reported runs, the Lohe / Kuramoto flow under a PAS legality corridor refuses

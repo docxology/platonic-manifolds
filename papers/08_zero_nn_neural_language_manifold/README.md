@@ -11,7 +11,7 @@
 
 ## Headline Results (`PRELIMINARY / EXPLORATORY`; conditional AI model audits, not human peer review)
 
-| Track & Benchmark | Frozen Receipt | Key Audited Metric | Honest Wall / Caveat |
+| Track & Benchmark | Frozen Receipt | Key Preliminary Metric (AI model audits, not human peer review) | Honest Wall / Caveat |
 |---|---|---|---|
 | **Intracortical Inner Speech** (`Kunz T12`, `100` held-out) | `results_pilot_i2_kunz_articulatory_manifold_v2.json` | Strictly causal online **`WER = 0.4889`**, `16` exact (`9` novel exact missed by neural `RuxyTrace E2E`), **`CC50K` 4-way `52/100`** (`p = 6.58e-9`) | Same-day 2-block LOBO privacy firewall (`F3c`: `AUROC = 0.7711`, `1/33` leaks) |
 | **Whole-Brain fMRI & Zero-Label Cross-Human Sync** (`Tang`, `3` humans) | `results_pilot_f4c*`, `results_pilot_j1*` | Native `UTS01` **`2-way = 75.86%`**, **`4-way = 52.47%`** (`z = 12.26`); zero-label `UTS01 → UTS02/03` **`67.5%–70.0%`** (`z = 7.76–10.13`) | Requires shared unlabeled calibration stories disjoint from 4 sealed test stories |
@@ -29,4 +29,4 @@ python papers/08_zero_nn_neural_language_manifold/reproduce.py
 ## Contents
 - `MANUSCRIPT.md` — Full paper manuscript with 6-tier epistemic ledger, 69-theorem Lean 4 table, verified metrics, and equal-footing honest negatives.
 - `references.bib` — BibTeX bibliography.
-- `reproduce.py` — Fast (`< 2 s`) pure-NumPy checker auditing live Lean algebraic identities (`Edges 12–17` + $\mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$) and `13` JSON receipts with headline numeric assertions plus a full SHA-256 inventory. Recorded expected digests exist for `8/13` receipts (from the Paper 09 receipt manifest); the other `5` print `expected digest not recorded; hash comparison not available`, and the script does not claim `13/13` verified hashes.
+- `reproduce.py` — Fast (`< 2 s`) pure-NumPy checker auditing live Lean algebraic identities (`Edges 12–17` + $\mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$) and a full SHA-256 inventory of `13` JSON receipts. Exact headline numeric assertions execute on `9/13` receipts (`F3c, I2, F4c, J1, K5, H2 v3, G4 v2, L1, L2`); the other `4` (`H1 v2, K3, K4, H2b`) are inventoried/hash-checked only and are not loaded or asserted. Recorded expected digests exist for `8/13` receipts (from the Paper 09 receipt manifest); the other `5` print `expected digest not recorded; hash comparison not available`, and the script does not claim `13/13` verified hashes.

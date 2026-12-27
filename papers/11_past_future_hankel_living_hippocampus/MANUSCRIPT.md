@@ -5,7 +5,7 @@
 **Repository:** `project-89/platonic-manifolds` (`papers/11_past_future_hankel_living_hippocampus/`)  
 **Epistemic Tiers:** `PROVEN (Lean 4)` · `ALGEBRAIC IDENTITY` · `PRELIMINARY / EXPLORATORY`
 
-> **Review & Epistemic Notice:** Empirical findings are `PRELIMINARY / EXPLORATORY`. The Codex GPT-6.3 Astra R1 and R2 records (`audits/`) are automated AI model audits, not human peer review. Both R1 and R2 returned `NO-GO` pending corrections (R1: 0 P0 / 6 P1 / 6 P2; R2: 0 P0 / 1 P1 / 2 P2); the listed corrections were applied in this manuscript, but no R3 closure audit exists, so the NO-GO verdicts remain open in the audit record. The pre-lock ZN-H1/ZN-H2/ZN-H3 summary is author-compiled rather than a verbatim transcript. Lean-module audits of the two Foundation modules are formal-module audits, separate from empirical audits.
+> **Review & Epistemic Notice:** Empirical findings are `PRELIMINARY / EXPLORATORY`. The Codex GPT-6.3 Astra R1 and R2 records (`audits/`) are automated AI model audits, not human peer review. Both R1 and R2 returned `NO-GO` pending corrections (R1: 0 P0 / 6 P1 / 6 P2; R2: 0 P0 / 1 P1 / 2 P2); the listed corrections were applied in this manuscript, but no R3 closure audit exists, so the NO-GO verdicts remain open in the audit record. The pre-lock ZN-H1/ZN-H2/ZN-H3 summary is author-compiled rather than a verbatim transcript. Lean-module audits of the two Foundation modules are formal-module audits, separate from empirical audits. **Reproducer scope:** `reproduce.py` verifies the 10 committed receipt SHA-256 hashes against `paper.json`, scans for workstation path leaks, recomputes selected summary metrics and recorded exact sign-flip/Holm–Bonferroni $p$-values from available receipt rows, and can optionally replay pure-NumPy dry runs and regenerate figures. It does not rerun live GPU inference, does not retain the validation corpus, and cannot reconstruct raw H2/H3 rows (only four example rows per twelve-swap H2 suite and aggregate H3 collateral retention are retained), so it does not recompute every table cell, p-value, or figure claim.
 
 ---
 
@@ -227,11 +227,13 @@ Following the Coherence Lattice equal-footing epistemic standard, we preserve fi
 
 ## 7. Reproducibility & Cryptographic Provenance
 
-Every table, p-value, and figure in this paper can be recomputed from the 10 committed JSON receipts (zero workstation path leaks; receipt SHA-256 hashes are compared against `paper.json` by the reproducer) by running:
+The reproducer verifies the 10 committed JSON receipt SHA-256 hashes against `paper.json` (zero workstation path leaks), recomputes selected summary metrics and recorded exact sign-flip/Holm–Bonferroni $p$-values from available receipt rows, and can optionally replay pure-NumPy dry runs and regenerate figures by running:
 
 ```bash
 python3 papers/11_past_future_hankel_living_hippocampus/reproduce.py --replay-dryrun --figures
 ```
+
+**Reproducer scope caveat:** The R1/R2 reviews did not rerun live GPU inference or the original validation corpus; H2 saves only four example rows per twelve-swap suite and H3 saves aggregate collateral retention without the underlying collateral generations. The raw H2/H3 rows and validation corpus are not retained in the archive, so `reproduce.py` does not independently recompute every table cell, p-value, or figure claim. It verifies the committed receipt hashes, scans for path leaks, recomputes selected summary metrics and recorded Holm values, and optionally replays dry runs/regenerates figures; it cannot reconstruct the missing raw rows.
 
 - **Formal Lean 4 Spine (`project-89/Foundation` `main` @ `ed27b49b3`):** 21 machine-checked Lean 4 theorems across `HankelRealizationEntanglement.lean` (14) and `LivingLatticeArbitrationAndReciprocalFeedback.lean` (7).
 - **Source & Receipt Commits (`project-89/platonic-manifolds`, branch `research/living-zeronn`):**

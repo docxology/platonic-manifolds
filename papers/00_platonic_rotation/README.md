@@ -6,7 +6,7 @@ Independent text embedders, trained with different objectives and dimensions, en
 
 This is a constructive, geometric extension of the Platonic Representation Hypothesis (Huh et al. 2024).
 
-> **Epistemic status: `PRELIMINARY / EXPLORATORY` — reported/unresolved.** This repository revision bundles the manuscript, figures, README, bibliography, NOTICE, and INDEX only. The raw JSON artifacts, scripts (`scripts/`), and embedding caches referenced below are not present in this checkout, so numerical results — including the reported `99.3%` held-out top-1 — are manuscript-reported values that cannot be independently recomputed here. No confidence intervals or uncertainty tests are recorded for the headline split, anchor sweep, or capability trend. The exact headline 2×2 PAS-floor ≥ 0.7 row is also absent; the bundled portal `headline_2x2` record is the PAS-floor = 0 ablation, while `anchor_scaling` records `lohe_pas_floor=0.7` and `steps_accepted=0` at every N.
+> **Epistemic status: `PRELIMINARY / EXPLORATORY` — reported/unresolved.** This repository revision bundles the manuscript, figures, README, bibliography, NOTICE, and INDEX only. The raw JSON artifacts, scripts (`scripts/`), and embedding caches referenced below are not present in this checkout, so numerical results — including the reported `99.3%` held-out top-1 — are manuscript-reported values that cannot be independently recomputed here. No confidence intervals or uncertainty tests are recorded for the headline split, anchor sweep, or capability trend. The exact headline 2×2 PAS-floor ≥ 0.7 row and `data/headline_2x2.json` are also absent; the archived portal `headline_2x2` record is the PAS-floor = 0 ablation (held Procrustes 99.333%, held Procrustes+Lohe 69.5%, 74 accepted Lohe steps), while `anchor_scaling` records `lohe_pas_floor=0.7` and `steps_accepted=0` at every N.
 
 ## The headline finding
 
@@ -156,35 +156,18 @@ python3 scripts/09_narrowing_dstar.py        # bisect to find D* exactly
 ## Repository contents
 
 ```
-README.md                this file
-paper.tex / paper.pdf    manuscript
-references.bib           bibliography
-Makefile                 build pipeline
-INDEX.md                 file map
-NOTICE                   license
+README.md          this file
+paper.tex          manuscript (LaTeX source; no compiled paper.pdf is tracked here)
+references.bib     bibliography
+INDEX.md           file map
+NOTICE             license
+figures/           publication figures (PNG)
 
-embeddings/
-  corpus.jsonl                            2000 sentences, 10 domains
-  domains.json                            domain block layout
-  gemini-embedding-001.npy                (2000, 768)  cached
-  openai-text-embedding-3-large.npy       (2000, 3072) cached
-
-scripts/
-  crt.py                                  self-contained CRT (no external deps)
-  01_compute_embeddings.py                fetch + cache embeddings (4 providers)
-  02_headline_2x2.py                      Procrustes vs P+Lohe, in vs held-out
-  03_dimensional_collapse.py              D-sweep — headline plot
-  04_encoder_zoo.py                       pairwise + triangle closure
-  05_anchor_scaling.py                    N-anchors curve
-  06_pas_floor_ablation.py                legality corridor sweep
-  07_domain_holdout.py                    leave-one-domain-out
-  08_negative_control.py                  random rotation + noise sweep
-  09_narrowing_dstar.py                   bisect to pin D* exactly
-  plot_all.py                             regenerate figures from data/
-  reproduce_all.py                        run every experiment end-to-end
-
-data/                                     frozen JSON artifacts per experiment
-figures/                                  publication figures
+Not present in this repository revision (upstream publication bundle only):
+  paper.pdf, Makefile,
+  embeddings/ (corpus.jsonl, domains.json, cached embedding arrays),
+  scripts/    (crt.py, 01–09 experiment scripts, plot_all.py, reproduce_all.py),
+  data/       (frozen JSON artifacts)
 ```
 
 ## License and patent

@@ -178,7 +178,7 @@ Across `69` Lean 4 theorems and `Pilots A–L2`, a coherent physical picture eme
 
 ## 7. Reproducibility & Verification
 
-Running the `< 2 s` pure-CPU reproducer checks `13` frozen JSON receipts across `F3c, I2, F4c, H1 v2, H2 v3, H2b, G4 v2, J1, K3, K4, K5, L1, L2`, records full SHA-256 digests, and executes live numerical verifications of `Edges 12–17` and $\mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$ gauge invariance:
+Running the `< 2 s` pure-CPU reproducer inventories `13` frozen JSON receipts across `F3c, I2, F4c, H1 v2, H2 v3, H2b, G4 v2, J1, K3, K4, K5, L1, L2`, records full SHA-256 digests, executes live numerical verifications of `Edges 12–17` and $\mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$ gauge invariance, and runs exact headline numeric assertions on `9/13` receipts (`F3c, I2, F4c, J1, K5, H2 v3, G4 v2, L1, L2`). The other `4` receipts (`H1 v2`, `K3`, `K4`, `H2b`) are inventoried/hash-checked only and are not loaded or asserted:
 
 ```bash
 cd platonic-manifolds

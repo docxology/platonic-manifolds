@@ -8,12 +8,15 @@ Checks:
      `ZeroNNBCIFailureEdgeTheorems`, `ZeroNNBCISpeechAndCouplingLaws`, and
      `ZeroNNBrainFieldReconstructionLaws` (Edges 12-17) + su(2)_L (+) su(2)_R
      chiral gauge invariance and stationary-forgetting Sherman-Morrison.
-  2. Full SHA-256 inventory and exact headline numeric assertions across all 13
-     frozen JSON receipts in `experiments/zero_nn_eeg_manifold/`, including
-     both positive discoveries and equal-footing honest negatives. Recorded
-     expected SHA-256 digests exist for 8/13 receipts (from the Paper 09
-     receipt manifest); the remaining 5 have no recorded expected digest, so
-     hash comparison is unavailable for them and no 13/13 verification is claimed.
+  2. Full SHA-256 inventory of all 13 frozen JSON receipts in
+     `experiments/zero_nn_eeg_manifold/` plus exact headline numeric assertions
+     on 9 of them (F3c, I2, F4c, J1, K5, H2 v3, G4 v2, L1, L2), including both
+     positive discoveries and equal-footing honest negatives. The other 4
+     receipts (H1 v2, K3, K4, H2b) are inventoried/hash-checked only and are not
+     loaded or asserted. Recorded expected SHA-256 digests exist for 8/13
+     receipts (from the Paper 09 receipt manifest); the remaining 5 have no
+     recorded expected digest, so hash comparison is unavailable for them and
+     no 13/13 hash verification is claimed.
 """
 from __future__ import annotations
 
@@ -46,6 +49,26 @@ EXPECTED_SHA256 = {
     "results_pilot_l1_zero_nn_brain_field_reconstruction.json": "56a5c9e8021a5b568f43303fffe85e96b1bcc77d3b375eb54cd7f56122427443",
     "results_pilot_l2_gauge_curvature_and_causal_burg_eeg.json": "914e7bad80adda6c3c5ecace76197cf3fe2192fa7a6dad6e3e78d6fcf93fd2f8",
 }
+
+# Nine of the 13 receipts are loaded and checked with exact headline numeric
+# assertions; the remaining four are inventoried/hash-checked only.
+ASSERTED_RECEIPTS = [
+    "results_pilot_f3c_kunz_preregistered_causal.json",
+    "results_pilot_i2_kunz_articulatory_manifold_v2.json",
+    "results_pilot_f4c_tang_preregistered_clean.json",
+    "results_pilot_j1_cross_human_manifold_alignment.json",
+    "results_pilot_k5_coherence_capital_living_mind.json",
+    "results_pilot_h2_v3_audited_final.json",
+    "results_pilot_g4_v2_audited_final.json",
+    "results_pilot_l1_zero_nn_brain_field_reconstruction.json",
+    "results_pilot_l2_gauge_curvature_and_causal_burg_eeg.json",
+]
+INVENTORY_ONLY_RECEIPTS = [
+    "results_pilot_h1_v2_constellation_clean.json",
+    "results_pilot_k3_unified_conv_causal_living_mind.json",
+    "results_pilot_k4_public_grounding_scaled_c0_living_mind.json",
+    "results_pilot_h2b_broderick_n400_surprisal.json",
+]
 
 
 def _sha256_hex(path: Path) -> str:
@@ -146,6 +169,8 @@ def verify_frozen_receipts() -> tuple[dict[str, str], list[str], list[str]]:
         "results_pilot_l1_zero_nn_brain_field_reconstruction.json",
         "results_pilot_l2_gauge_curvature_and_causal_burg_eeg.json",
     ]
+    assert set(ASSERTED_RECEIPTS) | set(INVENTORY_ONLY_RECEIPTS) == set(required)
+    assert not (set(ASSERTED_RECEIPTS) & set(INVENTORY_ONLY_RECEIPTS))
     digests = {fn: _sha256_hex(EXP_DIR / fn) for fn in required}
     matched: list[str] = []
     unrecorded: list[str] = []
@@ -226,7 +251,14 @@ def main() -> None:
     elapsed = time.perf_counter() - t0
     print(f"Paper 08 CPU checks completed ({elapsed:.3f} s)")
     print("Live Lean algebraic self-checks:", json.dumps(inv, indent=2))
-    print(f"JSON receipts checked: {len(digests)}/13 present with headline numeric assertions")
+    print(
+        f"JSON receipts inventoried: {len(digests)}/13 present; "
+        f"headline numeric assertions executed on {len(ASSERTED_RECEIPTS)}/13 receipts"
+    )
+    print(
+        f"Receipts inventoried/hash-checked only (not loaded or asserted): "
+        f"{len(INVENTORY_ONLY_RECEIPTS)}/13 -> {', '.join(INVENTORY_ONLY_RECEIPTS)}"
+    )
     print(f"Recorded expected digest matches: {len(matched)}/{len(EXPECTED_SHA256)}")
     print(
         f"Receipts without a recorded expected digest: {len(unrecorded)}/13 "
